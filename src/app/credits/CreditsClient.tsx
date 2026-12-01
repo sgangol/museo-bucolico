@@ -19,6 +19,7 @@ export default function CreditsClient() {
     "Giuseppe Berra",
     "Rosella Conti",
     "Paolo Costanzo",
+    "Stefano Desordi",
     "Tiziana Guaschino",
     "Marco Leporati",
     "Mario Novelli",
@@ -42,10 +43,13 @@ export default function CreditsClient() {
     "Fam. Gaetano e Silvano Montemezzo",
     "Fam. Filippo Mortarino",
     "Fam. Rasera",
+    "Fam. Claudio Revello",
     "Fam. Giuseppe Scarrone",
     "Fam. Mauro Pugno",
     "Fam. Tommaso Coppo",
     "Fam. Zemide Arnaldo e Ghietti Angela",
+    "Azienda Agricola La Fiorita di Turolla Gianluca",
+    "Cerealrisi",
     "Comune di Casale Monferrato",
     "Comune di Frassineto Po",
   ];
@@ -60,6 +64,7 @@ export default function CreditsClient() {
     servizisupportoedecororo: "Mariangela Brugnone",
     logistica: "Matteo Soldi – Mirko Mazzucco",
     sicurezza: "Matteo Biasi",
+    consulenteBotanico: "Nadia Aliberto",
     consulente: "Michele Giordano",
     conservatore: "Andrea Fiori – Paolo Fiori",
     restauratore: "Giorgio Barbano",
@@ -216,6 +221,14 @@ export default function CreditsClient() {
               </h3>
               <p className="font-serif text-xl text-brand-dark">
                 {organigramma.logistica}
+              </p>
+            </div>
+            <div className="border-b border-brand-gray/20 pb-4">
+              <h3 className="font-sans text-sm text-brand-red uppercase tracking-wider mb-1">
+                Consulente Botanico
+              </h3>
+              <p className="font-serif text-xl text-brand-dark">
+                {organigramma.consulenteBotanico}
               </p>
             </div>
             <div className="border-b border-brand-gray/20 pb-4">
