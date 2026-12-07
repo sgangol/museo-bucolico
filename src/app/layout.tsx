@@ -3,6 +3,7 @@ import { Inter, Playfair_Display } from "next/font/google";
 import "./globals.css";
 import SmoothScrolling from "@/components/SmoothScrolling";
 import NavMenu from "@/components/NavMenu";
+import PromoPopup from "@/components/PromoPopup";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
 const playfair = Playfair_Display({
@@ -63,6 +64,7 @@ export default function RootLayout({
         className={`${inter.variable} ${playfair.variable} font-sans bg-brand-white text-brand-dark antialiased selection:bg-brand-red selection:text-white`}
       >
         <NavMenu />
+        <PromoPopup />
         <SmoothScrolling>
           {children}
         </SmoothScrolling>
