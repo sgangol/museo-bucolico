@@ -4,23 +4,24 @@ import { useEffect, useRef } from "react";
 import Link from "next/link";
 import { X } from "lucide-react";
 
-// Campagna attiva: cambiare chiave e immagine per una nuova campagna, così riappare a tutti.
-const STORAGE_KEY = "popup-natale-2026";
-const SHOW_UNTIL = new Date("2026-12-26T00:00:00"); // dopo Natale non compare più
+// Popup della homepage: per cambiare campagna sostituire immagine, alt e aria-label.
+// Compare a ogni apertura della homepage (anche ricaricando), non quando ci si torna dal menu.
+let shownThisLoad = false;
 
 export default function PromoPopup() {
   const ref = useRef<HTMLDialogElement>(null);
 
   useEffect(() => {
-    if (new Date() >= SHOW_UNTIL) return;
-    try {
-      if (localStorage.getItem(STORAGE_KEY)) return;
-      localStorage.setItem(STORAGE_KEY, "1");
-    } catch {
-      // storage bloccato (es. navigazione privata restrittiva): mostra comunque
+    const dialog = ref.current;
+    if (!dialog) return;
+    if (!shownThisLoad) {
+      shownThisLoad = true;
+      dialog.showModal();
     }
-    ref.current?.showModal();
-    document.documentElement.style.overflow = "hidden";
+    if (dialog.open) document.documentElement.style.overflow = "hidden";
+    return () => {
+      document.documentElement.style.overflow = "";
+    };
   }, []);
 
   const close = () => ref.current?.close();

@@ -7,6 +7,7 @@ import VisitInfo from "@/components/VisitInfo";
 import Footer from "@/components/Footer";
 import AmsonHomeCTA from "@/components/AmsonHomeCTA";
 import CTAButton from "@/components/CTAButton";
+import PromoPopup from "@/components/PromoPopup";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -38,6 +39,7 @@ export const metadata: Metadata = {
 export default function Home() {
   return (
     <main className="flex min-h-screen flex-col bg-brand-white overflow-x-hidden">
+      <PromoPopup />
       <SeasonalHero />
       <CommunitySection />
       <TimelineNarrative />
